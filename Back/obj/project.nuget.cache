@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "rpyI8lm4jfg=",
+  "success": true,
+  "projectFilePath": "D:\\work\\PProject\\Back\\Back.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\egora\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512"
+  ],
+  "logs": []
+}
