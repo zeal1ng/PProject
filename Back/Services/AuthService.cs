@@ -17,4 +17,33 @@ public class AuthService(BusDbContext db, ITokenService tokenService)
         var token = tokenService.CreateToken(user);
         return new LoginResponse(token, user.Email, user.FullName);
     }
+
+    public async Task<LoginResponse?> RegisterAsync(RegisterRequest request)
+    {
+        var fullName = request.FullName.Trim();
+        var email = request.Email.Trim().ToLowerInvariant();
+
+        if (string.IsNullOrWhiteSpace(fullName) ||
+            string.IsNullOrWhiteSpace(email) ||
+            !email.Contains('@') ||
+            request.Password.Length < 6)
+            return null;
+
+        if (await db.Users.AnyAsync(x => x.Email.ToLower() == email))
+            return null;
+
+        var user = new User
+        {
+            Email = email,
+            PasswordHash = PasswordService.Hash(request.Password),
+            FullName = fullName,
+            Role = "User"
+        };
+
+        db.Users.Add(user);
+        await db.SaveChangesAsync();
+
+        var token = tokenService.CreateToken(user);
+        return new LoginResponse(token, user.Email, user.FullName);
+    }
 }

@@ -14,4 +14,13 @@ public class AuthController(AuthService authService) : ControllerBase
         var result = await authService.LoginAsync(request);
         return result is null ? Unauthorized(new { message = "Неверный email или пароль" }) : Ok(result);
     }
+
+    [HttpPost("register")]
+    public async Task<IActionResult> Register(RegisterRequest request)
+    {
+        var result = await authService.RegisterAsync(request);
+        return result is null
+            ? BadRequest(new { message = "Проверьте данные или этот email уже зарегистрирован" })
+            : Ok(result);
+    }
 }

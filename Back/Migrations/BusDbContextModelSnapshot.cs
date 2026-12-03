@@ -67,6 +67,55 @@ namespace Back.Migrations
                     b.ToTable("BusStops");
                 });
 
+            modelBuilder.Entity("Back.Models.Favorite", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Direction")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("DirectionId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("RouteDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RouteName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("RouteNumber")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("StopId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("StopName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Transport")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "StopId", "Transport", "RouteNumber", "DirectionId")
+                        .IsUnique();
+
+                    b.ToTable("Favorites");
+                });
+
             modelBuilder.Entity("Back.Models.Route", b =>
                 {
                     b.Property<int>("Id")
@@ -157,6 +206,15 @@ namespace Back.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Back.Models.Favorite", b =>
+                {
+                    b.HasOne("Back.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Back.Models.Route", b =>

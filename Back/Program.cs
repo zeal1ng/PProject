@@ -16,6 +16,7 @@ builder.Services.AddDbContext<BusDbContext>(options =>
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<ScheduleService>();
+builder.Services.AddScoped<FavoriteService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddHttpClient<VoatScheduleService>(client =>
 {
