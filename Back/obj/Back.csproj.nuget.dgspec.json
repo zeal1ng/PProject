@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\work\\PProject\\Back\\Back.csproj": {}
+    "D:\\work\\PProject\\back\\Back.csproj": {}
   },
   "projects": {
-    "D:\\work\\PProject\\Back\\Back.csproj": {
+    "D:\\work\\PProject\\back\\Back.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\work\\PProject\\Back\\Back.csproj",
+        "projectUniqueName": "D:\\work\\PProject\\back\\Back.csproj",
         "projectName": "Back",
-        "projectPath": "D:\\work\\PProject\\Back\\Back.csproj",
+        "projectPath": "D:\\work\\PProject\\back\\Back.csproj",
         "packagesPath": "C:\\Users\\egora\\.nuget\\packages\\",
-        "outputPath": "D:\\work\\PProject\\Back\\obj\\",
+        "outputPath": "D:\\work\\PProject\\back\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\egora\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -49,6 +49,24 @@
             "BCrypt.Net-Next": {
               "target": "Package",
               "version": "[4.2.0, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "System.Security.Cryptography.Pkcs": {
+              "target": "Package",
+              "version": "[10.0.15, )"
             }
           },
           "imports": [
