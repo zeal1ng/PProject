@@ -1,22 +1,5 @@
 namespace Back.DTOs;
 
-public record BusStopRequest(string Name, string City);
-public record BusRequest(string Number, string Model, int Seats);
-public record RouteRequest(string Name, int FromStopId, int ToStopId);
-public record TripRequest(int RouteId, int BusId, DateTime DepartureTime, DateTime ArrivalTime, decimal Price);
-
-public record ScheduleItemDto(
-    int Id,
-    string RouteName,
-    string FromStop,
-    string ToStop,
-    string BusNumber,
-    string BusModel,
-    int Seats,
-    DateTime DepartureTime,
-    DateTime ArrivalTime,
-    decimal Price);
-
 public record VoatStopDto(int Id, string Name, string Transport);
 
 public record VoatScheduleItemDto(

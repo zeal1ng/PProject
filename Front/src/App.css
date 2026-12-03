@@ -59,7 +59,6 @@ header > div:first-child { display: flex; align-items: center; gap: 10px; }
   border-top: 1px solid #edf0f6;
   padding: 48px max(24px, calc((100vw - 1132px) / 2)) 60px;
 }
-.eyebrow { margin: 0 0 10px; color: var(--blue); font-weight: 700; }
 .hero h1 { margin: 0 0 22px; max-width: 720px; font-size: clamp(36px, 5vw, 64px); line-height: 1.02; letter-spacing: -2px; }
 
 .search-panel {
@@ -209,12 +208,12 @@ input:focus, select:focus { border-color: #91a7ef; box-shadow: 0 0 0 3px rgba(49
 .schedule-error { max-width: 1132px; margin: 24px auto -16px; padding: 0 24px; }
 .loading { margin: 0 0 12px; color: var(--muted); }
 
-.secondary, .ghost, .modal button, .admin button, .admin form button {
+.secondary, .ghost, .modal button {
   height: 42px; border-radius: 9px; padding: 0 16px; font-weight: 700;
 }
 .secondary { border: 1px solid #ccd5e9; background: white; color: var(--ink); }
 .ghost { border: 0; background: transparent; color: var(--muted); }
-.modal button, .admin button, .admin form button { border: 0; background: var(--blue); color: white; }
+.modal button { border: 0; background: var(--blue); color: white; }
 
 .modal-backdrop {
   position: fixed; z-index: 20; inset: 0;
@@ -251,19 +250,6 @@ input:focus, select:focus { border-color: #91a7ef; box-shadow: 0 0 0 3px rgba(49
 .user-name { align-self: center; color: var(--muted); font-size: 14px; font-weight: 600; }
 .error { margin: 0; color: #b42318; }
 
-.admin {
-  width: min(1060px, 100%);
-  max-height: calc(100vh - 40px);
-  overflow: auto;
-  padding: 24px;
-  border-radius: 16px;
-  background: var(--page);
-  box-shadow: 0 24px 80px rgba(10, 20, 50, .24);
-}
-.admin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.admin form { display: grid; gap: 10px; align-content: start; padding: 18px; border-radius: 12px; background: white; border: 1px solid var(--line); }
-.admin form h3 { margin: 0 0 3px; }
-
 @media (max-width: 760px) {
   header { height: auto; flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
   .main-nav { order: 3; width: 100%; }
@@ -272,5 +258,4 @@ input:focus, select:focus { border-color: #91a7ef; box-shadow: 0 0 0 3px rgba(49
   .hero h1 { letter-spacing: -1px; }
   .search-panel { grid-template-columns: 1fr; }
   .route-grid { grid-template-columns: 1fr; }
-  .admin-grid { grid-template-columns: 1fr; }
 }
